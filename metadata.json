@@ -1,0 +1,8 @@
+{
+  "name": "Remix: ระบบบันทึกผลการทดสอบสมรรถภาพทางกาย",
+  "description": "ระบบบันทึกและประเมินผลการทดสอบสมรรถภาพทางกายนักเรียน (อายุ 7-18 ปี) ตามมาตรฐานกรมพลศึกษา พร้อมรองรับการนำเข้าข้อมูลนักเรียนจากระบบ DMC",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

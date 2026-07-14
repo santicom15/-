@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Students Collection - Accessible for reading and writing to sync across all devices
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+  }
+}

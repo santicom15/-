@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student record with medical and physical fitness info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the student" },
+        "studentId": { "type": "string", "description": "School student identifier" },
+        "nationalId": { "type": "string", "description": "National ID number of 13 digits (optional)" },
+        "rollNumber": { "type": "string", "description": "Roll number in classroom (optional)" },
+        "prefix": { "type": "string", "description": "Name prefix (e.g., เด็กชาย, เด็กหญิง)" },
+        "firstName": { "type": "string", "description": "First name" },
+        "lastName": { "type": "string", "description": "Last name" },
+        "gender": { "type": "string", "enum": ["ชาย", "หญิง"], "description": "Gender" },
+        "grade": { "type": "string", "description": "Grade level (e.g., ป.1)" },
+        "room": { "type": "string", "description": "Room identifier" },
+        "birthDate": { "type": "string", "format": "date", "description": "Date of birth" },
+        "age": { "type": "integer", "description": "Age of student" },
+        "chronicDisease": {
+          "type": "object",
+          "properties": {
+            "hasDisease": { "type": "boolean" },
+            "name": { "type": "string" }
+          },
+          "required": ["hasDisease"]
+        },
+        "schoolName": { "type": "string" },
+        "testRecord": {
+          "type": "object",
+          "properties": {
+            "weight": { "type": "number" },
+            "height": { "type": "number" },
+            "sitUp60": { "type": "number" },
+            "pushUp30": { "type": "number" },
+            "sitAndReach1": { "type": "number" },
+            "sitAndReach2": { "type": "number" },
+            "sitAndReachBest": { "type": "number" },
+            "stepTest3Min": { "type": "number" },
+            "testDate": { "type": "string", "format": "date" },
+            "assessedBy": { "type": "string" }
+          }
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "studentId", "prefix", "firstName", "lastName", "gender", "grade", "room", "birthDate", "age", "chronicDisease", "schoolName"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Collection of all students in the system"
+    }
+  }
+}
